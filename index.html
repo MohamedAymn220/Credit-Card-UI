@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Credit Card UI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card-box">
+        <div class="card-inner" id="cardInner">
+          <!-- FRONT -->
+          <div class="card-front">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg"
+              class="card-logo"
+              alt="Logo"
+            />
+            <div class="card-chip"></div>
+            <div class="card-number" id="cardNumber">1234 XXXX XXXX 345</div>
+
+            <div class="card-footer">
+              <div>
+                <span>Card Holder</span>
+                <p id="cardName">CARD HOLDER</p>
+              </div>
+              <div>
+                <span>Expires</span>
+                <p id="cardDate">MM/YY</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK -->
+          <div class="card-back">
+            <div class="black-line"></div>
+            <div class="cvv-box">
+              <span>CVV</span>
+              <p id="cardCVV">***</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" id="highlightBox"></div>
+
+      <!-- FORM -->
+      <form class="card-form">
+        <input
+          type="text"
+          placeholder="Card Number"
+          id="inputNumber"
+          oninput="updateNumber(this)"
+          data-target="cardNumber"
+        />
+        <input
+          type="text"
+          placeholder="Card Holder"
+          id="inputName"
+          oninput="updateName(this)"
+          data-target="cardName"
+        />
+        <div class="row">
+          <select
+            id="inputMonth"
+            onchange="updateMonth(this)"
+            data-target="cardDate"
+          >
+            <option>MM</option>
+            <option>01</option>
+            <option>02</option>
+            <option>03</option>
+            <option>04</option>
+            <option>05</option>
+            <option>06</option>
+            <option>07</option>
+            <option>08</option>
+            <option>09</option>
+            <option>10</option>
+            <option>11</option>
+            <option>12</option>
+          </select>
+          <select
+            id="inputYear"
+            onchange="updateYear(this)"
+            data-target="cardDate"
+          >
+            <option>YY</option>
+            <option>24</option>
+            <option>25</option>
+            <option>26</option>
+            <option>27</option>
+            <option>28</option>
+          </select>
+          <input
+            type="text"
+            placeholder="CVV"
+            maxlength="3"
+            id="inputCVV"
+            onfocus="flipCard(true)"
+            onblur="flipCard(false)"
+            oninput="updateCVV(this)"
+            data-target="cardCVV"
+          />
+        </div>
+        <button>Add Card</button>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
